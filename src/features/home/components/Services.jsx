@@ -113,6 +113,20 @@ export const serviceCardData = [
     img: '/services/ICON-CARDS-8.webp',
     href: '/services/ProductPhotographyVideography',
   },
+  {
+    id: 9,
+    title: 'Advertising Agency',
+    desc: 'Create memorable campaigns with strategic creative, media planning and performance optimization.',
+    img: '/services/ICON-CARDS-3.webp',
+    href: '/services/best-advertising-agency',
+  },
+  {
+    id: 10,
+    title: 'Digital Marketing Agency',
+    desc: 'Grow online with a connected strategy across SEO, social media, paid campaigns and content.',
+    img: '/services/ICON-CARDS-1.webp',
+    href: '/services/best-digital-marketing-agency',
+  },
 ];
 
 const leftColumnCards = serviceCardData.filter((_, index) => index % 2 === 0);

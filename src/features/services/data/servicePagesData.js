@@ -6,22 +6,28 @@ import websiteRevampDevelopmentPageData from "./websiteRevampDevelopmentPageData
 import brandGuidelinesPageData from "./brandGuidelinesPageData";
 import printDesignPageData from "./printDesignPageData";
 import productPhotographyVideographyPageData from "./productPhotographyVideographyPageData";
+import advertisingAgencyPageData from "./advertisingAgencyPageData";
+import digitalMarketingAgencyPageData from "./digitalMarketingAgencyPageData";
 
 const servicePages = {
-  "social-media-marketing": socialMediaMarketingPageData,
-  "search-engine-optimization": searchEngineOptimizationPageData,
-  "google-ads-campaigns": googleAdsCampaignsPageData,
-  "content-creation": contentCreationPageData,
-  "website-revamp-development": websiteRevampDevelopmentPageData,
-  "brand-guidelines": brandGuidelinesPageData,
-  "print-design": printDesignPageData,
-  "product-photography-videography": productPhotographyVideographyPageData,
+  "best-social-media-marketing-agency": socialMediaMarketingPageData,
+  "best-search-engine-optimization-agency": searchEngineOptimizationPageData,
+  "best-google-ads-campaigns-agency": googleAdsCampaignsPageData,
+  "best-content-creation-agency": contentCreationPageData,
+  "best-website-revamp-development-agency": websiteRevampDevelopmentPageData,
+  "best-brand-guidelines-agency": brandGuidelinesPageData,
+  "best-print-design-agency": printDesignPageData,
+  "best-product-photography-videography-agency": productPhotographyVideographyPageData,
+  "best-advertising-agency": advertisingAgencyPageData,
+  "best-digital-marketing-agency": digitalMarketingAgencyPageData,
 };
 
 function buildLocationPageData(serviceData, locationData) {
   const serviceName = serviceData.hero?.title || serviceData.serviceSlug;
   const locationName = locationData.label;
   const serviceColumns = serviceData.hero?.serviceColumns || [];
+  const heroTitle =
+    locationData.hero?.title || `${serviceName} IN ${locationName}`;
 
   return {
     serviceSlug: serviceData.serviceSlug,
@@ -37,9 +43,7 @@ function buildLocationPageData(serviceData, locationData) {
       eyebrow: locationData.hero?.eyebrow || serviceData.hero?.eyebrow || "SERVICE",
       serviceName: locationData.hero?.serviceName || serviceName,
       locationName: locationData.hero?.locationName || locationName,
-      title:
-        locationData.hero?.title ||
-        `${serviceName} IN ${locationName.toUpperCase()}`,
+      title: heroTitle.toUpperCase(),
       description:
         locationData.hero?.description ||
         locationData.heroDescription ||
@@ -54,8 +58,11 @@ function buildLocationPageData(serviceData, locationData) {
     autoPlayVideo: locationData.autoPlayVideo || serviceData.autoPlayVideo,
     creativeProcess: locationData.creativeProcess || serviceData.creativeProcess,
     makingOf: locationData.makingOf || serviceData.makingOf,
+    techSeo: locationData.techSeo || serviceData.techSeo,
     triptych: locationData.triptych || serviceData.triptych,
     innovation: locationData.innovation || serviceData.innovation,
+    styling: locationData.styling || serviceData.styling,
+    contentFormats: locationData.contentFormats || serviceData.contentFormats,
     autoPlayVideoAlt: locationData.autoPlayVideoAlt || serviceData.autoPlayVideoAlt,
     scrollVideoAlt: locationData.scrollVideoAlt || serviceData.scrollVideoAlt,
     locationSection: locationData.locationSection || serviceData.locationSection,
@@ -85,4 +92,8 @@ export function getAllLocationParams() {
 
 export function getServicePageData(serviceSlug) {
   return servicePages[serviceSlug] || null;
+}
+
+export function getAllServiceSlugs() {
+  return Object.keys(servicePages);
 }

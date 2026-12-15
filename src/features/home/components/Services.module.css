@@ -174,7 +174,15 @@
 }
 
 .card8 {
-  min-height: 262px;
+  min-height: 244px;
+}
+
+.card9 {
+  min-height: 252px;
+}
+
+.card10 {
+  min-height: 266px;
 }
 
 .card::after {
@@ -310,7 +318,15 @@
   }
 
   .card8 {
-    min-height: 216px;
+    min-height: 202px;
+  }
+
+  .card9 {
+    min-height: 204px;
+  }
+
+  .card10 {
+    min-height: 220px;
   }
 
   .gridDesktop,
@@ -368,7 +384,9 @@
   .card5,
   .card6,
   .card7,
-  .card8 {
+  .card8,
+  .card9,
+  .card10 {
     min-height: unset;
   }
 
