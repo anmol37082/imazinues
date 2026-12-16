@@ -5,6 +5,9 @@ import WorkGalleryShowcase from "@/features/works/components/WorkGalleryShowcase
 import WorkImpactSection from "@/features/works/components/WorkImpactSection";
 import WorkMoreProjectsSection from "@/features/works/components/WorkMoreProjectsSection";
 import WorkFooter from "@/features/works/components/WorkFooter";
+import StructuredData from "@/features/seo/StructuredData";
+
+export const metadata = { title: "Vetraj Pet Hospital Case Study | Imazine Us", description: "Branding, campaigns, photography, and video for Vetraj Pet Hospital by Imazine Us." };
 
 const vetrajBanner1 = "/vetrajpethospital/WorkCaseStudyShowcase1.webp";
 const vetrajBanner2 = "/vetrajpethospital/WorkCaseStudyShowcase2.webp";
@@ -52,11 +55,11 @@ const vetrajGalleryProps = {
   ],
 };
 
-const vetrajFooterImage = vetrajBanner5;
 
 export default function VetrajPetHospitalPage() {
   return (
     <>
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "CreativeWork", name: "Vetraj Pet Hospital", creator: { "@id": "https://imazineus.com/#business" }, url: "https://imazineus.com/works/vetraj-pet-hospital" }} />
       <WorkHero
         title="Vetraj Pet Hospital"
         description="Ads, outdoor branding, product shoots, and promotional campaigns to grow the pet care brand's visibility."
@@ -107,7 +110,12 @@ export default function VetrajPetHospitalPage() {
         resultParagraph="The project successfully enhanced the visibility and promotional reach of Vetraj Pet Hospital, helping the brand connect with more pet owners and establish a stronger presence in both digital and offline marketing channels."
       />
       <WorkMoreProjectsSection currentProjectHref="/works/vetraj-pet-hospital" />
-      <WorkFooter imageSrc={vetrajFooterImage} imageAlt="Vetraj Pet Hospital promotional portrait" />
+      <WorkFooter
+        backgroundText="CARE THAT REACHES FURTHER"
+        imageSrc={vetrajBanner1}
+        imageAlt="Vetraj Pet Hospital campaign image"
+        title="Helping more pet owners discover Vetraj through memorable campaigns and a consistent presence online and outdoors."
+      />
     </>
   );
 }

@@ -5,6 +5,9 @@ import WorkGalleryShowcase from "@/features/works/components/WorkGalleryShowcase
 import WorkImpactSection from "@/features/works/components/WorkImpactSection";
 import WorkMoreProjectsSection from "@/features/works/components/WorkMoreProjectsSection";
 import WorkFooter from "@/features/works/components/WorkFooter";
+import StructuredData from "@/features/seo/StructuredData";
+
+export const metadata = { title: "Binny's Nail Bar Case Study | Imazine Us", description: "Social media, campaigns, influencer marketing, and creative shoots for Binny's Nail Bar by Imazine Us." };
 
 const binnysBanner1 = "/binnynail,sbar/WorkCaseStudyShowcase1.webp";
 const binnysBanner2 = "/binnynail,sbar/WorkCaseStudyShowcase2.webp";
@@ -58,6 +61,7 @@ const binnysGalleryProps = {
 export default function BinnysNailBarPage() {
   return (
     <>
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "CreativeWork", name: "Binny's Nail Bar", creator: { "@id": "https://imazineus.com/#business" }, url: "https://imazineus.com/works/binnys-nail-bar" }} />
       <WorkHero
         title="Binny's Nail Bar"
         description="Social media, influencer marketing, salon events, campaigns, and shoots for a multi-branch brand."
@@ -110,7 +114,12 @@ export default function BinnysNailBarPage() {
         resultParagraph="The project successfully strengthened the digital presence of Binny's Nail Bar, increased customer engagement across its branches, and positioned the brand as a trendy and highly active beauty destination in the nail and beauty industry."
       />
       <WorkMoreProjectsSection currentProjectHref="/works/binnys-nail-bar" />
-      
+      <WorkFooter
+        backgroundText="BEAUTY THAT MAKES AN ENTRANCE"
+        imageSrc={binnysBanner1}
+        imageAlt="Binny’s Nail Bar salon campaign image"
+        title="Keeping five salon branches in the spotlight with seasonal campaigns, creator partnerships, and engaging beauty content."
+      />
     </>
   );
 }

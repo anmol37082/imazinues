@@ -1,6 +1,7 @@
 import ContactHero from "@/features/contact/components/ContactHero";
 import ContactInfo from "@/features/contact/components/ContactInfo";
 import ContactFAQ from "@/features/contact/components/ContactFAQ";
+import StructuredData from "@/features/seo/StructuredData";
 
 export const metadata = {
   title: "Contact Us | Imazine Us",
@@ -10,6 +11,7 @@ export const metadata = {
 export default function ContactUsPage() {
   return (
     <>
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact Imazine Us", url: "https://imazineus.com/contact-us", mainEntity: { "@id": "https://imazineus.com/#business" } }} />
       <ContactHero />
       <ContactInfo />
       <ContactFAQ />

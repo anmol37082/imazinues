@@ -1,7 +1,7 @@
 import locationPages from "./websiteRevampDevelopmentPageLocation";
 
 const websiteRevampDevelopmentPageData = {
-  serviceSlug: "website-revamp-development",
+  serviceSlug: "best-website-revamp-development-agency",
   hero: {
     eyebrow: "WEB",
     breadcrumb: " / WEBSITE REVAMP & DEVELOPMENT",

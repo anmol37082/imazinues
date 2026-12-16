@@ -1,7 +1,7 @@
 import locationPages from "./googleAdsCampaignsPageLocation";
 
 const googleAdsCampaignsPageData = {
-  serviceSlug: "google-ads-campaigns",
+  serviceSlug: "best-google-ads-campaigns-agency",
   hero: {
     eyebrow: "ADS",
     breadcrumb: " / GOOGLE ADS & CAMPAIGNS",

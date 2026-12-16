@@ -1,7 +1,7 @@
 import locationPages from "./contentCreationPageLocation";
 
 const contentCreationPageData = {
-  serviceSlug: "content-creation",
+  serviceSlug: "best-content-creation-agency",
   hero: {
     eyebrow: "CONTENT",
     breadcrumb: " / CONTENT CREATION",

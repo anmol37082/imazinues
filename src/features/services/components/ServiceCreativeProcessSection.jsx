@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import DeferredVideo from "@/features/media/components/DeferredVideo";
 import GoldenGlowEffect from "./GoldenGlowEffect";
 import styles from "./ServiceCreativeProcessSection.module.css";
 
@@ -21,18 +22,17 @@ export default function ServiceCreativeProcessSection({
         <div className={styles.grid}>
           <div className={styles.videoColumn}>
             <div className={styles.videoFrame}>
-              <video
+              <DeferredVideo
                 className={styles.video}
-                autoPlay
                 loop
                 muted
                 playsInline
-                preload="metadata"
                 poster={poster}
-              >
-                <source src={src} type="video/mp4" />
-                {fallbackSrc ? <source src={fallbackSrc} type="video/mp4" /> : null}
-              </video>
+                sources={[
+                  { src, type: "video/mp4" },
+                  ...(fallbackSrc ? [{ src: fallbackSrc, type: "video/mp4" }] : []),
+                ]}
+              />
             </div>
           </div>
 

@@ -72,7 +72,7 @@ export default function ServiceVideo({
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="none"
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
             >

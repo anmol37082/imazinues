@@ -18,13 +18,33 @@ export default function ServiceLocationSection({
   serviceSlug,
 }) {
   return (
-    <section className={styles.section} aria-label="Service locations">
-      <div className={styles.inner}>
-        <div className={styles.header}>
-          <h2 className={styles.title}>{title}</h2>
-        </div>
+    <details className={styles.widget}>
+      <summary className={styles.trigger} aria-label="Browse service locations">
+        <svg
+          className={styles.pin}
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <path
+            d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <circle
+            cx="12"
+            cy="10"
+            r="2.3"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          />
+        </svg>
+      </summary>
 
-        <div className={styles.grid}>
+      <div className={styles.menu}>
+        <p className={styles.menuTitle}>{title}</p>
+        <ul className={styles.list}>
           {locations.map((location) => {
             const label = typeof location === "string" ? location : location.label;
             const slug =
@@ -33,17 +53,21 @@ export default function ServiceLocationSection({
                 : location.slug || slugifyLocation(location.label);
 
             return (
-              <Link
-                href={serviceSlug ? `/services/${serviceSlug}/${slug}` : "#"}
-                className={styles.box}
-                key={label}
-              >
-                <span className={styles.locationName}>{label}</span>
-              </Link>
+              <li key={label}>
+                <Link
+                  href={`/services/${serviceSlug}/${slug}`}
+                  className={styles.locationLink}
+                >
+                  <span>{label}</span>
+                  <span className={styles.arrow} aria-hidden="true">
+                    ↗
+                  </span>
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
-    </section>
+    </details>
   );
 }

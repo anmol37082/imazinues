@@ -33,9 +33,8 @@ const defaultFaqs = [
 
 export default function BlogFAQ({
   faqs = defaultFaqs,
-  title = "Web Design FAQs",
-  subtitle =
-    "Quick answers about design decisions, responsiveness, speed, and how we approach modern web pages.",
+  title = "Frequently asked questions",
+  subtitle = "Quick answers to common questions about this topic.",
   badge = "FAQs",
   showBadge = true,
   firstOpen = true,
@@ -56,31 +55,40 @@ export default function BlogFAQ({
         </div>
 
         <div className={styles.list}>
-          {faqs.map((item, index) => (
-            <button
-              key={index}
-              className={`${styles.item} ${openIndex === index ? styles.itemOpen : ""}`}
-              onClick={() => toggle(index)}
-              type="button"
-            >
-              <div className={styles.itemInner}>
-                <span className={styles.number}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className={styles.itemContent}>
-                  <h3>{item.question}</h3>
-                  <p
-                    className={`${styles.answer} ${openIndex === index ? styles.answerOpen : ""}`}
-                  >
-                    {item.answer}
-                  </p>
+          {faqs.map((item, index) => {
+            const isOpen = openIndex === index;
+            const answerId = `blog-faq-answer-${index}`;
+
+            return (
+              <div
+                key={item.question || index}
+                className={`${styles.item} ${isOpen ? styles.itemOpen : ""}`}
+              >
+                <button
+                  className={styles.question}
+                  onClick={() => toggle(index)}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={answerId}
+                >
+                  <span className={styles.number}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className={styles.itemContent}>{item.question}</span>
+                  <span className={styles.icon} aria-hidden="true">
+                    {isOpen ? "−" : "+"}
+                  </span>
+                </button>
+                <div
+                  id={answerId}
+                  className={`${styles.answer} ${isOpen ? styles.answerOpen : ""}`}
+                  aria-hidden={!isOpen}
+                >
+                  <p>{item.answer}</p>
                 </div>
-                <span className={styles.icon}>
-                  {openIndex === index ? "-" : "+"}
-                </span>
               </div>
-            </button>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

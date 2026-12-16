@@ -506,6 +506,12 @@
   margin-bottom: -28px;
 }
 
+.resultsMenu {
+  position: static !important;
+  padding-bottom: 28px;
+  margin-bottom: -28px;
+}
+
 .right {
   display: flex;
   align-items: center;
@@ -709,6 +715,12 @@
 
 .navbarBackdropInteractive {
   pointer-events: auto;
+}
+
+.navbarBackdropResult {
+  background: #ffffff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .mobileDrawer {

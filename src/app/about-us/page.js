@@ -7,6 +7,7 @@ import Principles from "@/features/about/components/Principles";
 
 import CTA from "@/features/about/components/CTA";
 import Banner from "@/features/about/components/Banner";
+import StructuredData from "@/features/seo/StructuredData";
 export const metadata = {
   title: "About Us | Imazine Us",
   description:
@@ -16,6 +17,7 @@ export const metadata = {
 export default function AboutUsPage() {
   return (
     <>
+     <StructuredData data={{ "@context": "https://schema.org", "@type": "AboutPage", name: "About Imazine Us", url: "https://imazineus.com/about-us", about: { "@id": "https://imazineus.com/#business" } }} />
      <Banner />
      <Hero />
      <LogosMarquee />

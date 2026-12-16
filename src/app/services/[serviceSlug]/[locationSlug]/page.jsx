@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import LocationPage from "@/features/services/components/LocationPage";
+import StructuredData from "@/features/seo/StructuredData";
 import {
   getAllLocationParams,
   getLocationPageData,
@@ -30,5 +31,20 @@ export default async function ServiceLocationPage({ params }) {
     notFound();
   }
 
-  return <LocationPage data={data} />;
+  return (
+    <>
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: data.metadata.title,
+          description: data.metadata.description,
+          provider: { "@id": "https://imazineus.com/#business" },
+          areaServed: data.hero.locationName,
+          url: `https://imazineus.com/services/${serviceSlug}/${locationSlug}`,
+        }}
+      />
+      <LocationPage data={data} />
+    </>
+  );
 }

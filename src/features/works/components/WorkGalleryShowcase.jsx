@@ -1,4 +1,5 @@
 import Image from "next/image";
+import DeferredVideo from "@/features/media/components/DeferredVideo";
 import styles from "./WorkGalleryShowcase.module.css";
 
 const VIDEO_EXTENSIONS = [".webm", ".mp4", ".mov"];
@@ -50,18 +51,17 @@ export default function WorkGalleryShowcase({
   const renderMedia = (src, alt, { priority = false, sizes, fallbackSrc } = {}) => {
     if (isVideoSource(src)) {
       return (
-        <video
+        <DeferredVideo
           className={styles.media}
-          autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
           aria-label={alt}
-        >
-          <source src={src} type={getVideoType(src)} />
-          {fallbackSrc ? <source src={fallbackSrc} type="video/mp4" /> : null}
-        </video>
+          sources={[
+            { src, type: getVideoType(src) },
+            ...(fallbackSrc ? [{ src: fallbackSrc, type: "video/mp4" }] : []),
+          ]}
+        />
       );
     }
 

@@ -1,7 +1,7 @@
 import locationPages from "./printDesignPageLocation";
 
 const printDesignPageData = {
-  serviceSlug: "print-design",
+  serviceSlug: "best-print-design-agency",
   hero: {
     eyebrow: "PRINT",
     breadcrumb: " / PRINT DESIGN",

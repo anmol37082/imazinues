@@ -1,26 +1,18 @@
 "use client";
 
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Manrope } from "next/font/google";
 import { serviceCardData } from "@/features/home/components/Services";
 import casesData from "@/features/navigation/data/casesData";
+import DeferredVideo from "@/features/media/components/DeferredVideo";
 import footerLogo from "@/assets/svg/footerlogo.svg";
 import styles from "./Footer.module.css";
 
-const footerSans = Manrope({
-  subsets: ["latin"],
-  weight: ["200", "300", "400"],
-  display: "swap",
-});
-
 const primaryLinks = [
-  { label: "Book A Call", href: "/" },
+  { label: "Book A Call", href: "/contact-us" },
   { label: "About Us", href: "/about-us" },
-  { label: "Contact", href: "/" },
+  { label: "Contact", href: "/contact-us" },
   { label: "Home", href: "/" }, 
 ];
 
@@ -97,9 +89,9 @@ const socialLinks = [
 ];
 
 const companyLinks = [
-  { label: "Meetups", href: "/" },
-  { label: "Careers", href: "/" },
-  { label: "Security", href: "/" },
+  { label: "Blog", href: "/blog" },
+  { label: "Services", href: "/services" },
+  { label: "About Us", href: "/about-us" },
 ];
 
 const footerServiceLabels = {
@@ -138,22 +130,19 @@ function Footer() {
 
   return (
     <footer
-      className={`${styles.footer} ${footerSans.className}${
+      className={`${styles.footer}${
         isContactPage || isAboutPage || isServicesPage ? ` ${styles.footerContactPage}` : ""
       }${isBlogPage ? ` ${styles.footerBlogPage}` : ""}`}
     >
       <div className={styles.shell}>
         <section className={styles.videoPanel}>
-          <video
+          <DeferredVideo
             className={styles.video}
-            autoPlay
+            src="/footervideo/footervideo1.mp4"
             loop
             muted
             playsInline
-            preload="metadata"
-          >
-            <source src="/footervideo/footervideo1.mp4"type="video/mp4" />
-          </video>
+          />
         </section>
 
         <section className={styles.dataPanel}>
@@ -163,7 +152,6 @@ function Footer() {
                 src={footerLogo}
                 alt="Imazine Us"
                 className={styles.footerLogo}
-                priority
               />
             </div>
 
@@ -204,9 +192,9 @@ function Footer() {
             <ul className={styles.linkList}>
               {serviceCardData.map((item) => (
                 <li key={item.id}>
-                  <span className={styles.linkStatic}>
+                  <Link href={item.href} className={styles.link}>
                     {footerServiceLabels[item.id] ?? item.title}
-                  </span>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -223,7 +211,7 @@ function Footer() {
                 )
                 .map((item) => (
                 <li key={item.id}>
-                  <span className={styles.linkStatic}>{item.title}</span>
+                  <Link href={item.href} className={styles.link}>{item.title}</Link>
                 </li>
               ))}
             </ul>
@@ -249,8 +237,8 @@ function Footer() {
             stronger outcomes.
           </p>
           <div className={styles.bottomLinks}>
-            <Link href="/">Privacy</Link>
-            <Link href="/">Terms</Link>
+            <Link href="/contact-us">Contact</Link>
+            <Link href="/blog">Blog</Link>
           </div>
         </div>
       </div>

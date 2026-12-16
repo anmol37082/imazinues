@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import DeferredVideo from "@/features/media/components/DeferredVideo";
 import styles from "./CasesDeliver.module.css";
 
 const contentRows = [
@@ -138,17 +139,18 @@ function CasesDeliver() {
               }`}
             >
               <div className={styles.mediaCard} aria-label={`${row.badge} preview video`}>
-                <video
+                <DeferredVideo
                   className={styles.mediaVideo}
-                  autoPlay
                   loop
                   muted
                   playsInline
-                  preload="metadata"
-                >
-                  {row.videoWebm ? <source src={row.videoWebm} type="video/webm" /> : null}
-                  <source src={row.videoMp4} type="video/mp4" />
-                </video>
+                  sources={[
+                    ...(row.videoWebm
+                      ? [{ src: row.videoWebm, type: "video/webm" }]
+                      : []),
+                    { src: row.videoMp4, type: "video/mp4" },
+                  ]}
+                />
               </div>
 
               <div className={styles.content}>

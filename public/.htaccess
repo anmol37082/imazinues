@@ -1,0 +1,39 @@
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Mark Next build assets as immutable; their URLs include content hashes.
+  RewriteRule ^_next/static/ - [E=NEXT_STATIC_ASSET:1]
+
+  # Preserve the previous URL for the first blog after its slug changed.
+  RewriteRule ^blog/complete-seo-guide/?$ /blog/top-digital-marketing-agencies-in-panchkula [R=301,L,NC]
+  RewriteRule ^blog/social-media-marketing-2026/?$ /blog/top-digital-marketing-agencies-in-zirakpur [R=301,L,NC]
+  RewriteRule ^blog/content-marketing-guide/?$ /blog/top-digital-marketing-agencies-in-dera-bassi [R=301,L,NC]
+  RewriteRule ^blog/google-ads-ppc-guide/?$ /blog/top-digital-marketing-agencies-in-mohali [R=301,L,NC]
+  RewriteRule ^blog/email-marketing-that-actually-gets-opened/?$ /blog/top-digital-marketing-agencies-in-chandigarh [R=301,L,NC]
+
+  # Resolve favicon requests made relative to nested URLs to the site-wide icon.
+  RewriteRule ^.+/favicon\.ico$ /favicon.ico [END,NC]
+
+  # Route to the exported HTML file even when Next.js also emitted a same-name
+  # directory for static route data (for example /about-us/).
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/?$ $1.html [END]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Exported HTML and feeds must revalidate after each deployment.
+  <FilesMatch "\.(html?|xml|txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # Public files keep stable URLs, so revalidate them rather than pinning old bytes.
+  <FilesMatch "(?i)\.(avif|gif|ico|jpe?g|png|svg|webp|mp4|webm|mov|woff2?|ttf|otf|css|js)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  Header set Cache-Control "public, max-age=31536000, immutable" env=NEXT_STATIC_ASSET
+</IfModule>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import casesData from "@/features/navigation/data/casesData";
+import resultsData from "@/features/result/data/resultsData";
 import servicesData from "@/features/navigation/data/servicesData";
 import styles from "./Header.module.css";
 
@@ -452,15 +453,67 @@ function Header() {
             {renderSplitNavLabelContent("ABOUT US")}
           </Link>
         </li>
+        <li className={styles.resultsMenu} onMouseEnter={() => scheduleDropdownOpen("result")}>
+          <span className={styles.navSplitAlt}>
+            {renderSplitNavLabelContent("RESULT")}
+          </span>
+          {activeDropdown === "result" && (
+            <div className={`${styles.dropdown} ${styles.casesDropdown} ${styles.resultsDropdown}`}>
+              <div className={styles.casesDropdownHeader}>
+                <h3>Our results</h3>
+              </div>
+              <div className={styles.casesGrid}>
+                {resultsData.map((item) => (
+                  <article className={styles.dropCard} key={item.id}>
+                    <div className={styles.cardMedia}>
+                      <Image
+                        src={item.image}
+                        alt={item.brandName}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 38vw, 420px"
+                      />
+                    </div>
+                    <div className={styles.cardContent}>
+                      <h4>{item.brandName}</h4>
+                      <p className={styles.cardTag}>{item.description}</p>
+                      <Link
+                        className={styles.seeBtn}
+                        href={item.resultHref}
+                        onClick={closeDesktopDropdowns}
+                      >
+                        VIEW RESULT
+                        <svg
+                          aria-hidden="true"
+                          className={styles.btnIcon}
+                          fill="none"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          width="24"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <g opacity="1">
+                            <circle cx="10.2004" cy="7.1999" fill="currentColor" r="1.8" />
+                            <circle cx="10.2004" cy="16.8" fill="currentColor" r="1.8" />
+                            <circle cx="14.9992" cy="12.0002" fill="currentColor" r="1.8" />
+                          </g>
+                        </svg>
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+        </li>
         <li onMouseEnter={closeDesktopDropdowns}>
-          <Link href="/contact-us" className={styles.navSplitAlt}>
-            {renderSplitNavLabelContent("CONTACT")}
+          <Link href="/blog" className={styles.navSplitAlt}>
+            {renderSplitNavLabelContent("BLOG")}
           </Link>
         </li>
       </ul>
 
       <div className={styles.right}>
-        <button className={styles.btn} type="button">
+        <Link className={styles.btn} href="/contact-us">
           {renderSplitNavLabel("BOOK A CALL")}
           <svg
             aria-hidden="true"
@@ -477,7 +530,7 @@ function Header() {
               <circle cx="14.9992" cy="12.0002" fill="currentColor" r="1.8" />
             </g>
           </svg>
-        </button>
+        </Link>
       </div>
 
       <button
@@ -601,14 +654,20 @@ function Header() {
               </Link>
             </div>
             <div className={styles.mobileNavEntry}>
-              <Link className={styles.mobileNavButton} href="/contact-us">
-                <span>CONTACT</span>
+              <div className={styles.mobileNavButton}>
+                <span>RESULT</span>
+                <span className={styles.mobileNavCaretPlaceholder} aria-hidden="true" />
+              </div>
+            </div>
+            <div className={styles.mobileNavEntry}>
+              <Link className={styles.mobileNavButton} href="/blog" onClick={() => setIsMobileMenuOpen(false)}>
+                <span>BLOG</span>
                 <span className={styles.mobileNavCaretPlaceholder} aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          <button className={styles.mobileCallButton} type="button">
+          <Link className={styles.mobileCallButton} href="/contact-us" onClick={() => setIsMobileMenuOpen(false)}>
             {renderSplitNavLabel("BOOK A CALL")}
             <svg
               aria-hidden="true"
@@ -625,7 +684,7 @@ function Header() {
                 <circle cx="14.9992" cy="12.0002" fill="currentColor" r="1.8" />
               </g>
             </svg>
-          </button>
+          </Link>
         </div>
       )}
 
@@ -633,7 +692,7 @@ function Header() {
         <div
           className={`${styles.navbarBackdrop}${
             isMobileMenuOpen ? ` ${styles.navbarBackdropInteractive}` : ""
-          }`}
+          }${activeDropdown === "result" ? ` ${styles.navbarBackdropResult}` : ""}`}
           aria-hidden="true"
           onClick={() => {
             if (isMobileMenuOpen) {

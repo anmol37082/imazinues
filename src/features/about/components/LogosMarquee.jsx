@@ -3,8 +3,14 @@
 import styles from "./LogosMarquee.module.css";
 
 const logos = [
-  "Google", "Meta", "Amazon", "Flipkart", 
-  "Zomato", "Swiggy", "Paytm", "PhonePe"
+  "Binny's Nail Bar",
+  "Glamour & Radiance",
+  "Kiner Kailash Jewellers",
+  "Modern Lifestyle Jewellers",
+  "Pandit Ji De Pranthe",
+  "Vetraj Pet Hospital",
+  "Local Garden",
+  "Satya",
 ];
 
 export default function LogosMarquee() {

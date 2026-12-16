@@ -34,3 +34,15 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Static deployment and caching
+
+`npm run build` generates the static site in `out/`. Deploy the contents of that
+directory, including `.htaccess`, to the web root. The Apache rules revalidate
+HTML and public files while allowing fingerprinted `/_next/static/` assets to
+be cached immutably for one year.
+
+The production domain is served through Hostinger HCDN. Purge its CDN cache
+after each deployment and confirm the deployed server preserves the
+`Cache-Control` headers from `.htaccess`. For a host that does not support
+Apache `.htaccess`, configure the same policies in its hosting/CDN settings.

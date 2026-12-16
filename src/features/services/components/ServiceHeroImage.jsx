@@ -6,6 +6,7 @@ import styles from "./ServiceHeroImage.module.css";
 
 export default function ServiceHeroImage({
   src = "/modernlifestyle/banner1.webp",
+  mobileSrc,
   alt = "Services hero visual",
 }) {
   const frameRef = useRef(null);
@@ -89,16 +90,20 @@ export default function ServiceHeroImage({
   return (
     <section className={styles.section} aria-label="Services hero image">
       <div ref={frameRef} className={styles.frame}>
-        <div ref={mediaRef} className={styles.media}>
+        <picture ref={mediaRef} className={styles.media}>
+          {mobileSrc && (
+            <source media="(max-width: 768px)" srcSet={mobileSrc} />
+          )}
           <Image
             src={src}
             alt={alt}
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="(max-width: 768px) calc(100vw - 24px), (max-width: 1080px) calc(100vw - 32px), calc(100vw - 48px)"
             className={styles.image}
           />
-        </div>
+        </picture>
       </div>
     </section>
   );

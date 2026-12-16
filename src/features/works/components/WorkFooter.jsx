@@ -6,8 +6,6 @@ export default function WorkFooter({
   imageSrc = "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=2400",
   imageAlt = "Portrait on a colorful background",
   title = "Branding, campaigns, digital growth, and creative production. Let’s build something powerful.",
-  email = "megamegacube@gmail.com",
-  actionLabel = "Book a call",
 }) {
   return (
     <footer className={styles.section}>
@@ -33,14 +31,6 @@ export default function WorkFooter({
 
             <p className={styles.copy}>{title}</p>
 
-            <div className={styles.actions}>
-              <a className={styles.email} href={`mailto:${email}`}>
-                {email}
-              </a>
-              <a className={styles.button} href="tel:+910000000000">
-                {actionLabel}
-              </a>
-            </div>
           </div>
         </div>
       </div>

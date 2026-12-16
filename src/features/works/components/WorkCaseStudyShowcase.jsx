@@ -1,4 +1,5 @@
 import Image from "next/image";
+import DeferredVideo from "@/features/media/components/DeferredVideo";
 import styles from "./WorkCaseStudyShowcase.module.css";
 
 export default function WorkCaseStudyShowcase({
@@ -14,18 +15,20 @@ export default function WorkCaseStudyShowcase({
   const renderMedia = (imageSrc, videoSrc, videoFallbackSrc, alt) => {
     if (videoSrc) {
       return (
-        <video
+        <DeferredVideo
           className={styles.media}
-          autoPlay
           loop
           muted
           playsInline
           aria-label={alt}
           poster={imageSrc}
-        >
-          <source src={videoSrc} type="video/quicktime" />
-          {videoFallbackSrc ? <source src={videoFallbackSrc} type="video/mp4" /> : null}
-        </video>
+          sources={[
+            { src: videoSrc, type: "video/quicktime" },
+            ...(videoFallbackSrc
+              ? [{ src: videoFallbackSrc, type: "video/mp4" }]
+              : []),
+          ]}
+        />
       );
     }
 

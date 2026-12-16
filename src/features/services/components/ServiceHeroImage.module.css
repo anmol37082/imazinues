@@ -16,6 +16,7 @@
 }
 
 .media {
+  display: block;
   position: absolute;
   inset: 0;
   transform: none;

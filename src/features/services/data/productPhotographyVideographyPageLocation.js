@@ -1,97 +1,223 @@
-function createLocation(city, audience, useCases, emphasis) {
-  return {
-    label: city,
-    introTitle: `Product Photography and Videography in ${city}`,
-    intro: `Imazine Us creates product photography and video for ${audience} in ${city}. From clean product images and detail shots to short-form videos and campaign visuals, we help present your products clearly and build customer confidence.`,
-    details: `Every shoot is planned around the product, audience, and intended use. We consider styling, lighting, composition, and formats so the final assets work across ${useCases}.`,
-    contentTitle: `Product visuals created for ${city} brands`,
-    content: `Whether you are launching a new product or refreshing your catalogue, Imazine Us creates photo and video assets that show quality, features, and brand character. Our production and editing process gives ${audience} in ${city} polished visuals for digital customer touchpoints.`,
-    points: [
-      `Product photos, detail shots, and video content for ${city} brands.`,
-      `Creative direction, lighting, styling, and composition planned for your product.`,
-      "Edited deliverables prepared for websites, social platforms, and campaigns.",
-    ],
-    focus: ["Product photography", "Short-form video", emphasis],
-    highlights: [`${city} business context`, "Product detail and quality", "Ready-to-use visual assets"],
-    hero: {
-      description: `Imazine Us produces product photography and videography for ${audience} in ${city}, creating clear, polished visuals for ${useCases}.`,
-      serviceColumns: [
-        { label: "OUTPUTS", items: ["Product Photos", "Detail Shots", "Short Videos"] },
-        { label: "PRODUCTION", items: ["Lighting", "Styling", "Creative Direction"] },
-        { label: "FORMATS", items: ["Web", "Social Media", "Campaigns"] },
-        { label: "PURPOSE", items: ["Show Quality", "Build Trust", "Support Sales"] },
-      ],
-    },
-    context: {
-      label: `${city.toUpperCase()} PRODUCT SHOOTS`,
-      title: `Plan product visuals around how ${city} customers shop`,
-      overview: `Every product needs the right setting, lighting, and framing to help customers understand what makes it valuable.`,
-      details: `We plan each shoot around your product range and customer journey, creating assets suited to ${useCases} for businesses in ${city}.`,
-    },
-    concept: {
-      label: "PRODUCT STORYTELLING",
-      title: "Show the details that make your product distinct",
-      overview: "Strong product visuals balance attractive styling with the details customers need to make a decision.",
-      details: `Imazine Us captures materials, features, scale, and product use in a style that fits your brand and ${emphasis.toLowerCase()}.`,
-    },
-    creativeProcess: {
-      eyebrow: "PRODUCTION PROCESS",
-      title: "From shoot planning to platform-ready visuals",
-      description: `We plan concepts, backgrounds, props, lighting, and shot lists before production. After the shoot, Imazine Us edits and exports photography and video for ${audience} in ${city}.`,
-    },
-    makingOf: {
-      eyebrow: "POST-PRODUCTION",
-      title: "Polished edits, ready for your channels",
-      description: `Our post-production includes image selection, retouching, color work, and video editing. Final assets are prepared in practical formats for ${useCases}.`,
-    },
-    innovation: {
-      eyebrow: "VISUAL STORYTELLING",
-      title: "Help customers picture your product in their lives",
-      description: `Lifestyle imagery and product video can show context, use, and personality beyond a basic product listing. Imazine Us creates visual stories that help ${city} brands connect with customers and support confident buying decisions.`,
-    },
-    credits: {
-      heading: "PRODUCT PHOTO AND VIDEO SERVICES",
-      title: `Your product visual team in ${city}`,
-      subtitle: `Imazine Us manages shoot planning, production, editing, and final delivery for ${audience}.`,
-      columns: [
-        [{ title: "PRODUCTION", items: [{ label: "SHOOT PLANNING", names: ["Creative direction", "Shot lists", "Styling and props"] }, { label: "CAPTURE", names: ["Product photography", "Detail images", "Campaign stills"] }] }],
-        [{ title: "DELIVERY", items: [{ label: "VIDEO", names: ["Product clips", "Social videos", "Motion details"] }, { label: "POST-PRODUCTION", names: ["Retouching", "Color grading", "Platform exports"] }] }],
-      ],
-    },
-  };
-}
+const locations = ["Chandigarh", "Mohali", "Panchkula", "Zirakpur", "Dera Bassi"];
 
-const productPhotographyVideographyPageLocation = {
-  chandigarh: createLocation(
-    "Chandigarh",
-    "local product brands, retailers, and online stores",
-    "e-commerce listings, social media, and local campaigns",
-    "Campaign photography",
-  ),
-  mohali: createLocation(
-    "Mohali",
-    "startups, product companies, and growing online stores",
-    "product pages, digital catalogues, and performance ads",
-    "E-commerce visuals",
-  ),
-  panchkula: createLocation(
-    "Panchkula",
-    "lifestyle, beauty, home, and premium product brands",
-    "brand campaigns, catalogues, and social media",
-    "Lifestyle product storytelling",
-  ),
-  zirakpur: createLocation(
-    "Zirakpur",
-    "local retailers, online sellers, and emerging product brands",
-    "online listings, promotions, and social media content",
-    "Product detail photography",
-  ),
-  "dera-bassi": createLocation(
-    "Dera Bassi",
-    "manufacturers, product makers, and commercial businesses",
-    "product catalogues, websites, and business campaigns",
-    "Product range documentation",
-  ),
-};
+const productPhotographyVideographyPageLocation = Object.fromEntries(
+  locations.map((city) => {
+    const locationSlug = city === "Dera Bassi" ? "dera-bassi" : city.toLowerCase();
+
+    return [
+      locationSlug,
+      {
+        label: city,
+        hero: {
+          title: `PRODUCT PHOTOGRAPHY & VIDEOGRAPHY IN ${city.toUpperCase()}`,
+          description: `Turning Products into Picture-Perfect Moments\nWe create high-quality product photos and videos for ${city} brands that highlight every detail, showcase product quality, and bring brand stories to life.`,
+          serviceColumns: [
+            {
+              label: "OUTPUTS",
+              items: [
+                "Product Photos",
+                "Short Videos & Reels",
+                "Model Content",
+                "Lifestyle Product Shots",
+                "Product Demonstration Videos",
+                "Detail & Close-Up Shots",
+              ],
+            },
+            {
+              label: "USES",
+              items: [
+                "E-commerce & Product Listings",
+                "Social Media",
+                "Advertising Campaigns",
+                "Website & Landing Pages",
+                "Marketplace Listings",
+                "Brand Promotions",
+              ],
+            },
+            {
+              label: "VALUE",
+              items: [
+                "Build Customer Trust",
+                "Grab Attention",
+                "Highlight Product Details",
+                "Strengthen Brand Image",
+                "Improve Product Presentation",
+                "Support Sales",
+              ],
+            },
+          ],
+        },
+        context: {
+          label: "PRODUCT SHOOT",
+          title: "Every Shot Planned to Make Your Product Stand Out",
+          overview: `We plan every product shoot in ${city} around lighting, angles, composition, and the product's story before the camera starts rolling. This helps create visuals suited to e-commerce listings, social media, and advertising campaigns.`,
+          details: "",
+        },
+        concept: {
+          label: "PRODUCT DETAILS",
+          title: "Every Detail Deserves the Spotlight",
+          overview: `Great product visuals should look appealing while showing customers what makes a product special. We balance creative styling with clear details, textures, colours, and finishes to help audiences in ${city} understand the product at a glance.`,
+          details: "",
+        },
+        creativeProcess: {
+          eyebrow: "CREATIVE PROCESS",
+          title: "From the First Idea to Content That Captures Attention",
+          description:
+            "From concept planning and shot selection to post-production, every step is designed around the product and its intended platform. Our product content for " +
+            city +
+            " brands combines visual appeal with practical use across ads, product pages, and social media.",
+        },
+        makingOf: {
+          eyebrow: "POST-PRODUCTION",
+          title: "Polished Visuals That Make Every Frame Count",
+          description: `We refine product photos and videos in ${city} through retouching, colour correction, grading, and motion editing. The final content is prepared in suitable formats for websites, marketplaces, advertisements, and social platforms.`,
+        },
+        innovation: {
+          eyebrow: "STORYTELLING",
+          title: "Make Your Product Story Impossible to Ignore",
+          description: `Strong product visuals bring out lifestyle, context, and brand personality in every frame. We create product content for ${city} businesses that helps customers connect with the product and picture it in their everyday lives.`,
+        },
+        styling: {
+          label: "STYLING",
+          title: "The Right Setting Makes Every Product Shine",
+          overview: `We focus on backgrounds, props, composition, and product placement to create visuals that match the brand's style in ${city}. Each setup is planned to keep the product in focus and make the final content visually engaging for ${city} brands.`,
+          details: "",
+        },
+        contentFormats: {
+          label: "CONTENT FORMATS",
+          title: "Your Product, Ready for Every Platform",
+          overview: `We prepare product photos and videos in suitable formats for different platforms, helping ${city} brands maintain a consistent look across product listings, social media posts, reels, and digital campaigns.`,
+          details: "",
+        },
+        credits: {
+          heading: "CREDITS",
+          title: `Photo & Video Team in ${city}`,
+          subtitle:
+            "Shoot planning, lighting setup, creative direction, photography, videography, editing, and final deliverables handled by Imazine Us.",
+          columns: [
+            [
+              {
+                title: "SHOOT",
+                items: [
+                  {
+                    label: "Lighting",
+                    names: [
+                      "Lighting Setup",
+                      "Mood & Atmosphere",
+                      "Exposure Control",
+                      "Light Positioning",
+                    ],
+                  },
+                  {
+                    label: "Styling",
+                    names: [
+                      "Props",
+                      "Backgrounds",
+                      "Composition",
+                      "Product Placement",
+                      "Set Preparation",
+                    ],
+                  },
+                ],
+              },
+              {
+                title: "POST-PRODUCTION",
+                items: [
+                  {
+                    label: "Editing",
+                    names: [
+                      "Colour Grading",
+                      "Photo Retouching",
+                      "Video Trimming",
+                      "Background Cleanup",
+                      "Visual Enhancements",
+                    ],
+                  },
+                  {
+                    label: "Exports",
+                    names: [
+                      "Website Formats",
+                      "Social Media Formats",
+                      "Marketplace Formats",
+                      "Resolution & Size Optimisation",
+                      "File Format Checks",
+                    ],
+                  },
+                ],
+              },
+            ],
+            [
+              {
+                title: "PRODUCT",
+                items: [
+                  {
+                    label: "Photography",
+                    names: [
+                      "Product Frames",
+                      "Detail Shots",
+                      "Campaign Stills",
+                      "Close-Up Shots",
+                      "Lifestyle Images",
+                    ],
+                  },
+                  {
+                    label: "Videpgraphy",
+                    names: [
+                      "Motion Shots",
+                      "Cutaways",
+                      "Loop Videos",
+                      "Product Demonstrations",
+                      "Short Promotional Videos",
+                    ],
+                  },
+                ],
+              },
+              {
+                title: "DELIVERABLES",
+                items: [
+                  {
+                    label: "Use Cases",
+                    names: [
+                      "E-commerce",
+                      "Advertisements",
+                      "Organic Content",
+                      "Website Product Pages",
+                      "Social Media Campaigns",
+                    ],
+                  },
+                  {
+                    label: "Final Set",
+                    names: [
+                      "Selected Shots",
+                      "Approved Edits",
+                      "Final Photo & Video Files",
+                      "Organised Delivery Package",
+                      "Platform-Ready Assets",
+                    ],
+                  },
+                ],
+              },
+              {
+                title: "QUALITY CONTROL",
+                items: [
+                  {
+                    label: "Final Review",
+                    names: [
+                      "Image & Video Quality Checks",
+                      "Colour Consistency",
+                      "Focus & Sharpness",
+                      "Brand Alignment",
+                      "Final Approval",
+                    ],
+                  },
+                ],
+              },
+            ],
+          ],
+        },
+      },
+    ];
+  })
+);
 
 export default productPhotographyVideographyPageLocation;

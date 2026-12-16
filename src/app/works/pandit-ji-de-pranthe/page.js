@@ -5,6 +5,9 @@ import WorkGalleryShowcase from "@/features/works/components/WorkGalleryShowcase
 import WorkImpactSection from "@/features/works/components/WorkImpactSection";
 import WorkMoreProjectsSection from "@/features/works/components/WorkMoreProjectsSection";
 import WorkFooter from "@/features/works/components/WorkFooter";
+import StructuredData from "@/features/seo/StructuredData";
+
+export const metadata = { title: "Pandit Ji De Pranthe Case Study | Imazine Us", description: "Digital launch campaigns, influencer marketing, event promotion, and food content for Pandit Ji De Pranthe by Imazine Us." };
 
 const panditBanner1 = "/panditjidepranthe/WorkCaseStudyShowcase1.webp";
 const panditBanner2 = "/panditjidepranthe/WorkCaseStudyShowcase2.webp";
@@ -54,11 +57,11 @@ const panditGalleryProps = {
   ],
 };
 
-const panditFooterImage = panditBanner5;
 
 export default function PanditJiDePranthePage() {
   return (
     <>
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "CreativeWork", name: "Pandit Ji De Pranthe", creator: { "@id": "https://imazineus.com/#business" }, url: "https://imazineus.com/works/pandit-ji-de-pranthe" }} />
       <WorkHero
         title="Pandit Ji De Pranthe"
         description="Grand Mohali launch with ads, influencer buzz, opening event, and mouth-watering food content."
@@ -111,7 +114,12 @@ export default function PanditJiDePranthePage() {
         resultParagraph="The project successfully created a powerful launch presence for Pandit Ji De Pranthe in Mohali, generating strong digital visibility, audience engagement, and awareness for the newly opened outlet while highlighting the legacy of the 75-year-old brand."
       />
       <WorkMoreProjectsSection currentProjectHref="/works/pandit-ji-de-pranthe" />
-      <WorkFooter imageSrc={panditFooterImage} imageAlt="Pandit Ji De Pranthe food brand editorial portrait" />
+      <WorkFooter
+        backgroundText="A LEGACY SERVED FRESH"
+        imageSrc={panditBanner1}
+        imageAlt="Pandit Ji De Pranthe launch campaign image"
+        title="A beloved food legacy introduced to Mohali with appetite-led content, local buzz, and a launch people could rally around."
+      />
     </>
   );
 }

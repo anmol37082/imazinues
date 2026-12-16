@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import DeferredVideo from "@/features/media/components/DeferredVideo";
 import styles from "./VideoShowcase.module.css";
 
 const videos = [
@@ -91,14 +92,12 @@ function VideoShowcase() {
             aria-label="Play video"
             onClick={() => openModal(video)}
           >
-            <video
+            <DeferredVideo
               className={styles.video}
               src={video.url}
-              autoPlay
               muted
               loop
               playsInline
-              preload="metadata"
             />
             <span className={styles.playIcon} aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">

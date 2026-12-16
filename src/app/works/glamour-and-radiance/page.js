@@ -5,6 +5,9 @@ import WorkGalleryShowcase from "@/features/works/components/WorkGalleryShowcase
 import WorkImpactSection from "@/features/works/components/WorkImpactSection";
 import WorkMoreProjectsSection from "@/features/works/components/WorkMoreProjectsSection";
 import WorkFooter from "@/features/works/components/WorkFooter";
+import StructuredData from "@/features/seo/StructuredData";
+
+export const metadata = { title: "Glamour and Radiance Case Study | Imazine Us", description: "Brand identity, Shopify development, campaigns, and product content for Glamour and Radiance by Imazine Us." };
 const glamourBanner1 = "/glamourandradiance/G&R-111.webp";
 const glamourBanner2 = "/glamourandradiance/G&R-021.webp";
 const bigglamourBanner1 = "/glamourandradiance/G&R-041.webp";
@@ -56,6 +59,7 @@ const glamourGalleryProps = {
 export default function GlamourAndRadiancePage() {
   return (
     <>
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "CreativeWork", name: "Glamour and Radiance", creator: { "@id": "https://imazineus.com/#business" }, url: "https://imazineus.com/works/glamour-and-radiance" }} />
       <WorkHero
         title="Glamour and Radiance"
         description="From zero to launch, Shopify store, packaging, product shoots, model videos, and full brand marketing."
@@ -109,7 +113,10 @@ export default function GlamourAndRadiancePage() {
       />
       <WorkMoreProjectsSection currentProjectHref="/works/glamour-and-radiance" />
       <WorkFooter
-       
+        backgroundText="GLOW FROM THE GROUND UP"
+        imageSrc={glamourBanner1}
+        imageAlt="Glamour and Radiance skincare campaign image"
+        title="A new skincare brand brought to life with distinctive packaging, thoughtful storytelling, and an online store built to shine."
       />
     </>
   );

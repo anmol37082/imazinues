@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import DeferredVideo from "@/features/media/components/DeferredVideo";
 import styles from "./ServiceScrollVideo.module.css";
 
 export default function ServiceScrollVideo({
@@ -110,10 +111,17 @@ export default function ServiceScrollVideo({
       aria-label={alt}
     >
       <div ref={frameRef} className={styles.frame}>
-        <video className={styles.video} autoPlay loop muted playsInline preload="metadata" poster={poster}>
-          <source src={src} type="video/webm" />
-          {fallbackSrc ? <source src={fallbackSrc} type="video/mp4" /> : null}
-        </video>
+        <DeferredVideo
+          className={styles.video}
+          loop
+          muted
+          playsInline
+          poster={poster}
+          sources={[
+            { src, type: "video/webm" },
+            ...(fallbackSrc ? [{ src: fallbackSrc, type: "video/mp4" }] : []),
+          ]}
+        />
       </div>
     </section>
   );

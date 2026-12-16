@@ -13,6 +13,7 @@ import ServiceInnovationSection from "@/features/services/components/ServiceInno
 import ServiceAutoplayTriptych from "@/features/services/components/ServiceAutoplayTriptych";
 import ServiceLocationSection from "@/features/services/components/ServiceLocationSection";
 import ServiceCreditsSection from "@/features/services/components/ServiceCreditsSection";
+import StructuredData from "@/features/seo/StructuredData";
 import styles from "./ServiceDetailPage.module.css";
 
 export default function ServiceDetailPage({ data }) {
@@ -37,6 +38,16 @@ export default function ServiceDetailPage({ data }) {
 
   return (
     <main className={styles.page}>
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: hero.title,
+          description: hero.description,
+          provider: { "@id": "https://imazineus.com/#business" },
+          url: `https://imazineus.com/services/${serviceSlug}`,
+        }}
+      />
       <ServiceHero {...hero} />
       <ServiceHeroImage {...heroImage} />
       <ServiceVideo {...video} />

@@ -1,7 +1,7 @@
 import locationPages from "./searchEngineOptimizationPageLocation";
 
 const searchEngineOptimizationPageData = {
-  serviceSlug: "search-engine-optimization",
+  serviceSlug: "best-search-engine-optimization-agency",
   hero: {
     eyebrow: "SEO",
     breadcrumb: " / SEARCH ENGINE OPTIMIZATION",

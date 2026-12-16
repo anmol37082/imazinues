@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import DeferredVideo from "@/features/media/components/DeferredVideo";
 import styles from "./ServiceAutoplayTriptych.module.css";
 
 const defaultVideos = [
@@ -88,18 +89,19 @@ export default function ServiceAutoplayTriptych({
               className={styles.card}
               key={video.alt}
             >
-              <video
+              <DeferredVideo
                 className={styles.video}
-                autoPlay
                 loop
                 muted
                 playsInline
-                preload="metadata"
                 poster={video.poster}
-              >
-                <source src={video.src} type="video/webm" />
-                {video.fallbackSrc ? <source src={video.fallbackSrc} type="video/mp4" /> : null}
-              </video>
+                sources={[
+                  { src: video.src, type: "video/webm" },
+                  ...(video.fallbackSrc
+                    ? [{ src: video.fallbackSrc, type: "video/mp4" }]
+                    : []),
+                ]}
+              />
             </div>
           ))}
         </div>

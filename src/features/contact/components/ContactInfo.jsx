@@ -1,13 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import styles from "./ContactInfo.module.css";
 
 const contactDetails = [
-  { label: "Email", value: "hello@imazine.com", href: "mailto:hello@imazine.com" },
-  { label: "Phone", value: "+91 98765 43210", href: "tel:+919876543210" },
-  { label: "Location", value: "Mumbai, India" },
+  { key: "email", label: "Email", value: "hello@imazineus.com", href: "mailto:hello@imazineus.com" },
+  { key: "phone-primary", label: "Phone", value: "82649 12163", href: "tel:+918264912163" },
+  { key: "phone-secondary", label: "Phone", value: "88820 43435", href: "tel:+918882043435" },
+  {
+    key: "location",
+    label: "Location",
+    value: "SCO 12, Srishti Plaza, Dhakoli, Zirakpur, Punjab, near Delhi World Public School",
+    href: "https://www.google.com/maps/search/?api=1&query=SCO+12+Srishti+Plaza+Dhakoli+Zirakpur+Punjab+near+Delhi+World+Public+School",
+  },
 ];
 
 export default function ContactInfo() {
@@ -39,32 +44,51 @@ export default function ContactInfo() {
   return (
     <section className={styles.contactInfo}>
       <div className={styles.container}>
-        <div className={styles.infoPanel}>
-          <span className={styles.kicker}>Contact Us</span>
-          <h2>Let&apos;s talk about your next project.</h2>
-          <p>
-            Tell us what you need, and we&apos;ll get back with a clear response.
-            We work on websites, redesigns, branding, SEO, and digital marketing.
-          </p>
+        <div className={styles.infoPanel} id="contact-details">
+          <div>
+            <span className={styles.kicker}>The first step</span>
+            <h2>Good things happen when we connect.</h2>
+            <p className={styles.infoCopy}>
+              Tell us where you want to go. We&apos;ll bring the right people,
+              ideas, and questions to help you get there.
+            </p>
+          </div>
 
           <div className={styles.detailList}>
-            {contactDetails.map((item) => (
-              <div key={item.label} className={styles.detailCard}>
-                <span className={styles.detailLabel}>{item.label}</span>
-                {item.href ? (
-                  <Link href={item.href} className={styles.detailValue}>
-                    {item.value}
-                  </Link>
-                ) : (
-                  <span className={styles.detailValue}>{item.value}</span>
-                )}
+            {contactDetails.map((item, index) => (
+              <div key={item.key} className={styles.detailCard}>
+                <span className={styles.detailIcon} aria-hidden="true">
+                  {item.label === "Email" ? "@" : item.label === "Phone" ? "↗" : "⌖"}
+                </span>
+                <div>
+                  <span className={styles.detailLabel}>{item.label}</span>
+                  {item.href ? (
+                    <a href={item.href} className={styles.detailValue}>
+                      {item.value}
+                    </a>
+                  ) : (
+                    <span className={styles.detailValue}>{item.value}</span>
+                  )}
+                </div>
               </div>
             ))}
           </div>
+
+          <div className={styles.availability}>
+            <span className={styles.availabilityDot} />
+            <span>Taking on new projects</span>
+            <span className={styles.availabilityDivider}>·</span>
+            <span>Usually replies in 1 business day</span>
+          </div>
         </div>
 
-        <div className={styles.formPanel}>
-          <form onSubmit={handleSubmit} className={styles.form}>
+        <div className={styles.formPanel} id="contact-form">
+          <div className={styles.formHeading}>
+            <span className={styles.kicker}>Start a conversation</span>
+            <h2>What are you dreaming up?</h2>
+            <p>Drop us a note. The more you share, the better we can help.</p>
+          </div>
+          <form onSubmit={handleSubmit} className={styles.form} aria-label="Contact form">
             <div className={styles.formRow}>
               <div
                 className={`${styles.formGroup} ${focusedField === "name" ? styles.focused : ""}`}
@@ -143,10 +167,11 @@ export default function ContactInfo() {
                 className={`${styles.btnSubmit} ${isSubmitting ? styles.submitting : ""} ${submitted ? styles.submitted : ""}`}
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "Sending..." : submitted ? "Message Sent!" : "Send Message"}
+                {isSubmitting ? "Sending..." : submitted ? "Message sent!" : "Send your message"}
+                <span aria-hidden="true">↗</span>
               </button>
               <p className={styles.privacyNote}>
-                We respect your privacy. No spam, ever.
+                Your details stay between us. No spam, ever.
               </p>
             </div>
           </form>

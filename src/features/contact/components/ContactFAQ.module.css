@@ -1,5 +1,5 @@
 .faq {
-  padding: 0 0 96px;
+  padding: 48px 0 96px;
   background: #ffffff;
 }
 
@@ -20,7 +20,7 @@
   padding: 8px 14px;
   border-radius: 999px;
   background: #eff6ff;
-  color: #2563eb;
+  color: #5a8bff;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -79,7 +79,7 @@
 
 .number {
   min-width: 28px;
-  color: #2563eb;
+  color: #5a8bff;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -135,13 +135,13 @@
 }
 
 .itemOpen .icon {
-  background: #2563eb;
+  background: #5a8bff;
   color: #ffffff;
 }
 
 @media (max-width: 640px) {
   .faq {
-    padding-bottom: 80px;
+    padding: 40px 0 80px;
   }
 
   .container {

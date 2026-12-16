@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import DeferredVideo from "@/features/media/components/DeferredVideo";
 import styles from "./ServiceAutoPlayVideo.module.css";
 
 export default function ServiceAutoPlayVideoAlt({
@@ -47,18 +48,17 @@ export default function ServiceAutoPlayVideoAlt({
       <div className={styles.shell}>
         <div className={styles.frame}>
           <div className={styles.mediaWrap}>
-            <video
+            <DeferredVideo
               className={styles.video}
-              autoPlay
               loop
               muted
               playsInline
-              preload="metadata"
               poster={poster}
-            >
-              <source src={src} type="video/mp4" />
-              {fallbackSrc ? <source src={fallbackSrc} type="video/mp4" /> : null}
-            </video>
+              sources={[
+                { src, type: "video/mp4" },
+                ...(fallbackSrc ? [{ src: fallbackSrc, type: "video/mp4" }] : []),
+              ]}
+            />
           </div>
         </div>
       </div>

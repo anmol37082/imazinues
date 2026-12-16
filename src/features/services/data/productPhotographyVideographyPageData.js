@@ -1,7 +1,7 @@
 import locationPages from "./productPhotographyVideographyPageLocation";
 
 const productPhotographyVideographyPageData = {
-  serviceSlug: "product-photography-videography",
+  serviceSlug: "best-product-photography-videography-agency",
   hero: {
     eyebrow: "PHOTO",
     breadcrumb: " / PRODUCT PHOTOGRAPHY & VIDEOGRAPHY",

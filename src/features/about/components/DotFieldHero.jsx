@@ -14,7 +14,7 @@ export default function DotFieldHero({
   ringRadius = 70,
   pickRadius = 220,
   parallaxStrength = 0.1,
-  logoSrc = "/footerLogo.svg", // <-- naya prop: SVG/image path (public folder se)
+  logoSrc = "/footerlogo.svg", // Match the exact filename in public (Linux hosting is case-sensitive).
   logoText = "Z.", // logoSrc na diya jaye toh fallback text
   logoFont = "900 140px Arial, sans-serif",
   logoSize = 160,

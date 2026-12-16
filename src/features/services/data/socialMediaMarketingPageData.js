@@ -1,7 +1,7 @@
 import locationPages from "./socialMediaMarketingPageLocation";
 
 const socialMediaMarketingPageData = {
-  serviceSlug: "social-media-marketing",
+  serviceSlug: "best-social-media-marketing-agency",
   hero: {
     eyebrow: "SMM",
     breadcrumb: " / SOCIAL MEDIA MARKETING",
@@ -11,24 +11,25 @@ const socialMediaMarketingPageData = {
     serviceColumns: [
       {
         label: "PLATFORMS",
-        items: ["Instagram", "Facebook", "LinkedIn", "YouTube", "Pinterest"],
+        items: ["YouTube", "Facebook", "LinkedIn", "Instagram", "Pinterest"],
       },
       {
         label: "FOCUS",
-        items: ["Content Strategy", "Paid Advertising", "Brand Storytelling", "Community Growth"],
+        items: ["Content Strategy", "Paid Advertising", "Community Growth", "Brand Storytelling"],
       },
       {
         label: "FORMATS",
-        items: ["Reels", "Carousels", "Stories", "UGC (User Generated Content)"],
+        items: ["Reels", "Stories", "Carousels", "UGC (User Generated Content)"],
       },
       {
         label: "SHOOTS",
-        items: ["Product Shoots", "Model Shoots", "UGC Videos", "Brand Story Videos"],
+        items: ["UGC Videos", "Model Shoots", "Product Shoots", "Brand Story Videos"],
       },
     ],
   },
   heroImage: {
-    src: "/services/smm/example.png",
+    src: "/services/smm/example.webp",
+    mobileSrc: "/services/smm/example-mobile.webp",
     alt: "Social media marketing service visual",
   },
   video: {
@@ -72,9 +73,9 @@ const socialMediaMarketingPageData = {
     overview: "Built for consistency, designed for growth",
     details:
       "We define your brand voice, target audience, and content pillars so every post serves a purpose, whether it's awareness, engagement, or sales. From content planning to performance tracking, everything is aligned with long-term brand growth.",
-    leftTopImage: "/services/smm/stetrgy1.png",
+    leftTopImage: "/services/smm/stetrgy1.webp",
     leftTopAlt: "Social media strategy visual one",
-    leftBottomImage: "/services/smm/stetrgy3.png",
+    leftBottomImage: "/services/smm/stetrgy3.webp",
     leftBottomAlt: "Social media strategy visual two",
   },
   concept: {

@@ -1,7 +1,7 @@
 import locationPages from "./brandGuidelinesPageLocation";
 
 const brandGuidelinesPageData = {
-  serviceSlug: "brand-guidelines",
+  serviceSlug: "best-brand-guidelines-agency",
   hero: {
     eyebrow: "BRAND",
     breadcrumb: " / BRAND GUIDELINES",

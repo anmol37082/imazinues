@@ -27,8 +27,11 @@ export default function LocationPage({ data }) {
       <ServiceAutoPlayVideo {...data.autoPlayVideo} />
       <ServiceCreativeProcessSection {...data.creativeProcess} />
       <ServiceMakingOfSection {...data.makingOf} />
+      {data.techSeo ? <ServiceContextSection {...data.techSeo} /> : null}
       <ServiceAutoplayTriptych {...data.triptych} />
       <ServiceInnovationSection {...data.innovation} />
+      {data.styling ? <ServiceContextSection {...data.styling} /> : null}
+      {data.contentFormats ? <ServiceContextSection {...data.contentFormats} /> : null}
       <ServiceAutoPlayVideoAlt {...data.autoPlayVideoAlt} />
       <ServiceScrollVideoAlt {...data.scrollVideoAlt} />
       <ServiceLocationSection

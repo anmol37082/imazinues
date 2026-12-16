@@ -5,6 +5,9 @@ import WorkGalleryShowcase from "@/features/works/components/WorkGalleryShowcase
 import WorkImpactSection from "@/features/works/components/WorkImpactSection";
 import WorkMoreProjectsSection from "@/features/works/components/WorkMoreProjectsSection";
 import WorkFooter from "@/features/works/components/WorkFooter";
+import StructuredData from "@/features/seo/StructuredData";
+
+export const metadata = { title: "Kiner Kailash Jewellers Case Study | Imazine Us", description: "Website, social media, SEO, campaigns, photography, and video for Kiner Kailash Jewellers by Imazine Us." };
 
 const kinerBanner1 = "/kinerkailash/bigbnner1.webp";
 const kinerBanner2 = "/kinerkailash/bigbnner2.webp";
@@ -57,6 +60,7 @@ const kinerGalleryProps = {
 export default function KinerKailashJewellersPage() {
   return (
     <>
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "CreativeWork", name: "Kiner Kailash Jewellers", creator: { "@id": "https://imazineus.com/#business" }, url: "https://imazineus.com/works/kiner-kailash-jewellers" }} />
       <WorkHero
         title="Kiner Kailash Jewellers"
         description="Website, SEO, social media, ad campaigns, and premium jewellery shoots to build a strong digital presence."
@@ -109,7 +113,10 @@ export default function KinerKailashJewellersPage() {
       />
       <WorkMoreProjectsSection currentProjectHref="/works/kiner-kailash-jewellers" />
       <WorkFooter
-    
+        backgroundText="CRAFTED TO SHINE"
+        imageSrc={kinerBanner3}
+        imageAlt="Kiner Kailash Jewellers campaign image"
+        title="Heritage craftsmanship, presented through premium jewellery visuals and a stronger digital presence."
       />
     </>
   );

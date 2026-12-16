@@ -5,12 +5,15 @@ import WorkGalleryShowcase from "@/features/works/components/WorkGalleryShowcase
 import WorkImpactSection from "@/features/works/components/WorkImpactSection";
 import WorkMoreProjectsSection from "@/features/works/components/WorkMoreProjectsSection";
 import WorkFooter from "@/features/works/components/WorkFooter";
+import StructuredData from "@/features/seo/StructuredData";
+
+export const metadata = { title: "Modern Lifestyle Jewellers Case Study | Imazine Us", description: "Brand identity, photography, and video content for Modern Lifestyle Jewellers by Imazine Us." };
 
 const modernLifestyleBigBanner1 = "/modernlifestyle/mainbanner1.webp";
 const modernLifestyleBigBanner2 = "/modernlifestyle/mainbanner2.webp";
-const modernLifestyleBanner1 = "/modernlifestyle/gallery10.png";
+const modernLifestyleBanner1 = "/modernlifestyle/gallery10.webp";
 const modernLifestyleBanner2 = "/modernlifestyle/gallery2.webp";
-const modernLifestyleBanner3 = "/modernlifestyle/gallery3.png";
+const modernLifestyleBanner3 = "/modernlifestyle/gallery3-case.webp";
 const modernLifestyleBanner4 = "/modernlifestyle/gallery4.webp";
 const modernLifestyleBanner5 = "/modernlifestyle/gallery5.webp";
 const modernLifestyleVideo1 = "/modernlifestyle/designcase1.mov";
@@ -54,12 +57,10 @@ const modernGalleryProps = {
   ],
 };
 
-const modernFooterImage =
-  "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80";
-
 export default function ModernLifestyleJewellersPage() {
   return (
     <>
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "CreativeWork", name: "Modern Lifestyle Jewellers", creator: { "@id": "https://imazineus.com/#business" }, url: "https://imazineus.com/works/modern-lifestyle-jewellers" }} />
       <WorkHero
         title="Modern Lifestyle Jewellers"
         description="Legacy jewellery reimagined with brand identity, luxury shoots, and cinematic videos for a modern look."
@@ -114,7 +115,12 @@ export default function ModernLifestyleJewellersPage() {
         resultParagraph="The project successfully established a strong modern brand identity and digital presence, positioning Modern Lifestyle Jewellers as a premium jewellery brand with a contemporary lifestyle appeal."
       />
       <WorkMoreProjectsSection currentProjectHref="/works/modern-lifestyle-jewellers" />
-      <WorkFooter imageSrc={modernFooterImage} imageAlt="Modern Lifestyle Jewellers editorial portrait" />
+      <WorkFooter
+        backgroundText="TIMELESS CRAFT, MODERN PRESENCE"
+        imageSrc={modernLifestyleBanner2}
+        imageAlt="Modern Lifestyle Jewellers campaign image"
+        title="A heritage jewellery house reimagined with a contemporary identity and cinematic, lifestyle-led visuals."
+      />
     </>
   );
 }
